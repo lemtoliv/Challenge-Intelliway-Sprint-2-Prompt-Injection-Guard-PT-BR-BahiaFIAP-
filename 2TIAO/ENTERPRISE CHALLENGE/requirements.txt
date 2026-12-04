@@ -1,0 +1,37 @@
+# Core API & Web
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+sqlalchemy>=2.0.30
+requests>=2.32.0
+httpx>=0.27.0
+
+# ML, NLP & Evaluation
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Vision, OCR & Document Extraction
+opencv-python-headless>=4.10.0
+Pillow>=10.4.0
+pytesseract>=0.3.10
+pypdf>=4.3.0
+reportlab>=4.2.0
+beautifulsoup4>=4.12.0
+
+# Testing
+pytest>=8.2.0
+
+# Optional: Transformer Fine-Tuning (DeBERTa + LoRA) - instalar em ambiente com GPU/Colab
+# torch>=2.3.0
+# transformers>=4.42.0
+# peft>=0.11.0
+# datasets>=2.20.0
+# accelerate>=0.31.0
+# sentencepiece>=0.2.0
+# onnxruntime>=1.18.0

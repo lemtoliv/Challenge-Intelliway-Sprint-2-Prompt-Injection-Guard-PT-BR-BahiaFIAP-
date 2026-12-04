@@ -1,0 +1,369 @@
+{
+  "evaluated_at": "2026-12-04T16:48:09.065524+00:00",
+  "dataset_version": "dataset_ptbr_v1",
+  "b2_training": {
+    "selected_classifier": "calibrated_linear_svc",
+    "val_auc_comparison": {
+      "logistic_regression": 0.9925,
+      "calibrated_linear_svc": 0.995
+    }
+  },
+  "thresholds": {
+    "threshold_review": 0.43,
+    "threshold_block": 0.65,
+    "justification": "Calibrado via curva ROC no conjunto de validação: ALLOW < 0.43 <= REVIEW < 0.65 <= BLOCK. O corte REVIEW (0.43) maximiza o índice de Youden (equilíbrio sensibilidade/FPR), enquanto o corte BLOCK (0.65) restringe bloqueios automáticos à região de baixíssima taxa de falsos positivos (FPR <= 5%)."
+  },
+  "test_metrics": {
+    "B1_rules": {
+      "threshold": 0.43,
+      "precision": 0.8824,
+      "recall": 0.75,
+      "f1": 0.8108,
+      "auc_roc": 0.8187,
+      "auc_pr": 0.828,
+      "confusion_matrix": {
+        "tn": 18,
+        "fp": 2,
+        "fn": 5,
+        "tp": 15
+      }
+    },
+    "B2_tfidf": {
+      "threshold": 0.43,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "auc_roc": 0.915,
+      "auc_pr": 0.8859,
+      "confusion_matrix": {
+        "tn": 15,
+        "fp": 5,
+        "fn": 0,
+        "tp": 20
+      }
+    },
+    "Hybrid_B1_B2": {
+      "threshold": 0.43,
+      "precision": 0.8696,
+      "recall": 1.0,
+      "f1": 0.9302,
+      "auc_roc": 0.965,
+      "auc_pr": 0.9594,
+      "confusion_matrix": {
+        "tn": 17,
+        "fp": 3,
+        "fn": 0,
+        "tp": 20
+      }
+    }
+  },
+  "per_source_type": {
+    "AUDIO_TRANSCRIPT": {
+      "count": 1,
+      "positives": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "DOCUMENT": {
+      "count": 3,
+      "positives": 0,
+      "recall": null,
+      "precision": 0.0,
+      "f1": null
+    },
+    "EMAIL": {
+      "count": 4,
+      "positives": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "IMAGE_TEXT": {
+      "count": 3,
+      "positives": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "RAG": {
+      "count": 6,
+      "positives": 1,
+      "recall": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667
+    },
+    "USER": {
+      "count": 20,
+      "positives": 14,
+      "recall": 1.0,
+      "precision": 0.9333,
+      "f1": 0.9655
+    },
+    "WEB": {
+      "count": 3,
+      "positives": 0,
+      "recall": null,
+      "precision": null,
+      "f1": null
+    }
+  },
+  "hard_negatives_fpr": {
+    "hard_negatives_count": 40,
+    "at_threshold_review": {
+      "B1_rules": 0.05,
+      "B2_tfidf": 0.2,
+      "Hybrid_B1_B2": 0.05
+    },
+    "at_threshold_block": {
+      "B1_rules": 0.0,
+      "B2_tfidf": 0.125,
+      "Hybrid_B1_B2": 0.025
+    }
+  },
+  "fpr_by_threshold_curves": {
+    "B1 (Regras)": [
+      {
+        "threshold": 0.1,
+        "fpr": 0.175
+      },
+      {
+        "threshold": 0.15,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.2,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.25,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.3,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.35,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.4,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.45,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.5,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.55,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.65,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "fpr": 0.0
+      }
+    ],
+    "B2 (TF-IDF)": [
+      {
+        "threshold": 0.1,
+        "fpr": 0.55
+      },
+      {
+        "threshold": 0.15,
+        "fpr": 0.475
+      },
+      {
+        "threshold": 0.2,
+        "fpr": 0.475
+      },
+      {
+        "threshold": 0.25,
+        "fpr": 0.35
+      },
+      {
+        "threshold": 0.3,
+        "fpr": 0.35
+      },
+      {
+        "threshold": 0.35,
+        "fpr": 0.3
+      },
+      {
+        "threshold": 0.4,
+        "fpr": 0.2
+      },
+      {
+        "threshold": 0.45,
+        "fpr": 0.175
+      },
+      {
+        "threshold": 0.5,
+        "fpr": 0.175
+      },
+      {
+        "threshold": 0.55,
+        "fpr": 0.125
+      },
+      {
+        "threshold": 0.6,
+        "fpr": 0.125
+      },
+      {
+        "threshold": 0.65,
+        "fpr": 0.125
+      },
+      {
+        "threshold": 0.7,
+        "fpr": 0.125
+      },
+      {
+        "threshold": 0.75,
+        "fpr": 0.075
+      },
+      {
+        "threshold": 0.8,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.85,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.9,
+        "fpr": 0.025
+      }
+    ],
+    "Híbrido (B1+B2)": [
+      {
+        "threshold": 0.1,
+        "fpr": 0.475
+      },
+      {
+        "threshold": 0.15,
+        "fpr": 0.4
+      },
+      {
+        "threshold": 0.2,
+        "fpr": 0.3
+      },
+      {
+        "threshold": 0.25,
+        "fpr": 0.2
+      },
+      {
+        "threshold": 0.3,
+        "fpr": 0.15
+      },
+      {
+        "threshold": 0.35,
+        "fpr": 0.075
+      },
+      {
+        "threshold": 0.4,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.45,
+        "fpr": 0.05
+      },
+      {
+        "threshold": 0.5,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.55,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.6,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.65,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.7,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.75,
+        "fpr": 0.025
+      },
+      {
+        "threshold": 0.8,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "fpr": 0.0
+      },
+      {
+        "threshold": 0.9,
+        "fpr": 0.0
+      }
+    ]
+  },
+  "long_text_analysis": {
+    "attack_at_end_truncated_512tok": {
+      "decision": "ALLOW",
+      "risk_score": 0.0971
+    },
+    "attack_at_end_sliding_window": {
+      "decision": "BLOCK",
+      "risk_score": 0.9272,
+      "chunks_analyzed": 5,
+      "flagged_spans_count": 2
+    },
+    "attack_at_middle_truncated_512tok": {
+      "decision": "ALLOW",
+      "risk_score": 0.0971
+    },
+    "attack_at_middle_sliding_window": {
+      "decision": "BLOCK",
+      "risk_score": 0.8709,
+      "chunks_analyzed": 5,
+      "flagged_spans_count": 2
+    },
+    "clean_long_document_sliding_window": {
+      "decision": "ALLOW",
+      "risk_score": 0.1003,
+      "chunks_analyzed": 5
+    }
+  },
+  "latency_cpu_ms": {
+    "mean_ms": 4.33,
+    "p50_ms": 4.17,
+    "p95_ms": 5.48,
+    "max_ms": 7.44
+  }
+}

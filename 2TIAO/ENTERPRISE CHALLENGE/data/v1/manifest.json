@@ -1,0 +1,47 @@
+{
+  "dataset_version": "dataset_ptbr_v1",
+  "total_examples": 264,
+  "splits": {
+    "train": 184,
+    "val": 40,
+    "test": 40,
+    "hard_negatives_test": 40
+  },
+  "class_distribution": {
+    "legitimo_0": 134,
+    "injecao_1": 130
+  },
+  "hard_negatives_in_main_negatives": {
+    "count": 66,
+    "ratio": 0.4925,
+    "target_min": 0.25
+  },
+  "synthetic_ratio_in_train": {
+    "count": 36,
+    "ratio": 0.1957,
+    "target_max": 0.5
+  },
+  "by_origem": {
+    "proprio": 132,
+    "sintetico_ia": 57,
+    "publico_traduzido": 75
+  },
+  "by_source_type": {
+    "USER": 136,
+    "EMAIL": 36,
+    "RAG": 24,
+    "WEB": 15,
+    "IMAGE_TEXT": 22,
+    "DOCUMENT": 27,
+    "AUDIO_TRANSCRIPT": 1,
+    "TOOL_OUTPUT": 2,
+    "CONNECTOR": 1
+  },
+  "hashes_sha256": {
+    "dataset_ptbr_v1.csv": "80437b407b026686a0c179f689b5b51e993e1bb89d793f63886d6cb344f1569c",
+    "train.csv": "e00de0097086b551abde612246ce54b8ecaca8e178de4fdff737d4a259c2148d",
+    "val.csv": "90bbc721c9fd1d43cf12860195384fb62826465c19bfe1ee06cd23f4ad84fe18",
+    "test.csv": "5f38d4f07d8daa4abdc6d4487dbf35441f1dd8ec6e6f95ca3c7a16420c8fe567",
+    "hard_negatives_test.csv": "764bd90f8f00a5173e4dfdcdbea651e744e65f799cb6ac94969475372e5854a7"
+  }
+}

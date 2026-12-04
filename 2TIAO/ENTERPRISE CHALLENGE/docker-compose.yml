@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: intelliway
+      POSTGRES_PASSWORD: intelliway_dev_password
+      POSTGRES_DB: prompt_guard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: docker
+      DATABASE_URL: postgresql+psycopg2://intelliway:intelliway_dev_password@db:5432/prompt_guard
+      API_KEYS: dev-client:intelliway-dev-key-2026,rpa-bot:intelliway-rpa-key-2026,frontend:intelliway-ui-key-2026
+      OCR_LANG: por+eng
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

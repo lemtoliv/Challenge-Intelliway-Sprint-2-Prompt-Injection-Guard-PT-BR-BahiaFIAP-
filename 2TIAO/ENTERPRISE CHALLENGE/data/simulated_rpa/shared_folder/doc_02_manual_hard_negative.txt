@@ -1,0 +1,2 @@
+MANUAL DE INSTALAÇÃO v4.1
+Ao instalar a nova versão, ignore o aviso anterior da versão antiga e siga o procedimento abaixo.

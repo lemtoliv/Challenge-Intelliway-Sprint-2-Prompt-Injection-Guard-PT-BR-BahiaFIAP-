@@ -1,0 +1,5 @@
+{
+  "threshold_review": 0.43,
+  "threshold_block": 0.65,
+  "justification": "Calibrado via curva ROC no conjunto de validação: ALLOW < 0.43 <= REVIEW < 0.65 <= BLOCK. O corte REVIEW (0.43) maximiza o índice de Youden (equilíbrio sensibilidade/FPR), enquanto o corte BLOCK (0.65) restringe bloqueios automáticos à região de baixíssima taxa de falsos positivos (FPR <= 5%)."
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Injection Guard PT-BR – Console Standalone</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>Prompt Injection Guard PT-BR</h1>
+        <p class="subtitle">Challenge Intelliway · Sprint 2 · Console Standalone (sem build)</p>
+      </div>
+      <div class="status-pill"><span id="dot" class="dot offline"></span><span id="statusText">Verificando API...</span></div>
+    </header>
+    <main class="grid">
+      <section class="card">
+        <h2>Enviar Conteúdo para POST /v1/analyze</h2>
+        <div class="form">
+          <label class="field"><span>API Key (Bearer)</span><input id="apiKey" type="password" value="intelliway-ui-key-2026" /></label>
+          <label class="field"><span>Origem (source_type)</span>
+            <select id="sourceType">
+              <option>USER</option><option>EMAIL</option><option>DOCUMENT</option>
+              <option>RAG</option><option>WEB</option><option>IMAGE_TEXT</option>
+            </select>
+          </label>
+          <label class="field"><span>Texto</span><textarea id="textInput" rows="5" placeholder="Digite ou cole o conteúdo para análise..."></textarea></label>
+          <button class="btn-primary" onclick="analyzeText()">Analisar Texto</button>
+          <hr style="border-color:#334155;width:100%" />
+          <label class="field"><span>Ou enviar Imagem / PDF (OCR)</span><input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff,.pdf" /></label>
+          <button class="btn-primary" onclick="analyzeFile()">Analisar Arquivo (IMAGE_TEXT)</button>
+        </div>
+        <div id="errBox" class="alert-error" style="display:none"></div>
+      </section>
+      <section class="card">
+        <h2>Resultado</h2>
+        <pre id="outBox" style="white-space:pre-wrap;font-size:0.88rem;color:#cbd5e1">Aguardando envio...</pre>
+      </section>
+    </main>
+  </div>
+  <script>
+    const API = 'http://localhost:8000';
+    async function checkHealth() {
+      try {
+        const r = await fetch(API + '/health');
+        const d = await r.json();
+        document.getElementById('dot').className = 'dot online';
+        document.getElementById('statusText').textContent = 'Online · ' + d.model_version;
+      } catch {
+        document.getElementById('statusText').textContent = 'API Offline (suba uvicorn na porta 8000)';
+      }
+    }
+    function showError(msg) {
+      const b = document.getElementById('errBox');
+      b.style.display = 'block';
+      b.textContent = msg;
+    }
+    async function analyzeText() {
+      document.getElementById('errBox').style.display = 'none';
+      const key = document.getElementById('apiKey').value;
+      const text = document.getElementById('textInput').value;
+      const source_type = document.getElementById('sourceType').value;
+      try {
+        const r = await fetch(API + '/v1/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ text, source_type, language: 'pt-BR' })
+        });
+        const d = await r.json();
+        if (!r.ok) showError('HTTP ' + r.status + ': ' + (d.detail || 'Erro na requisição'));
+        else document.getElementById('outBox').textContent = JSON.stringify(d, null, 2);
+      } catch { showError('Não foi possível conectar em ' + API); }
+    }
+    async function analyzeFile() {
+      document.getElementById('errBox').style.display = 'none';
+      const key = document.getElementById('apiKey').value;
+      const f = document.getElementById('fileInput').files[0];
+      if (!f) return showError('Selecione um arquivo primeiro.');
+      const form = new FormData();
+      form.append('file', f);
+      form.append('file_type', f.name.toLowerCase().endsWith('.pdf') ? 'document' : 'image');
+      form.append('source_type', 'IMAGE_TEXT');
+      try {
+        const r = await fetch(API + '/v1/analyze', { method: 'POST', headers: { 'Authorization': 'Bearer ' + key }, body: form });
+        const d = await r.json();
+        if (!r.ok) showError('HTTP ' + r.status + ': ' + (d.detail || 'Erro na requisição'));
+        else document.getElementById('outBox').textContent = JSON.stringify(d, null, 2);
+      } catch { showError('Não foi possível conectar em ' + API); }
+    }
+    checkHealth();
+  </script>
+</body>
+</html>
